@@ -1,6 +1,6 @@
 {
   "branches": [
-    "master"
+    "mc-1.21.1"
   ],
   "plugins": [
     [
@@ -18,17 +18,17 @@
         "preset": "conventionalcommits",
         "presetConfig": {
           "types": [
-            { "type": "feat", "section": "✨ Features" },
-            { "type": "fix", "section": "🐛 Bug Fixes" },
-            { "type": "docs", "section": "📚 Documentation" },
-            { "type": "style", "section": "💄 Style Improvements" },
-            { "type": "ref", "section": "♻️ Code Refactoring" },
-            { "type": "perf", "section": "⚡ Performance Improvements" },
-            { "type": "test", "section": "✅ Tests" },
-            { "type": "build", "section": "📦 Build System" },
-            { "type": "ci", "section": "👷 CI/CD" },
-            { "type": "chore", "section": "🔧 Miscellaneous Changes" },
-            { "type": "imp", "section": "🚀 Improvements" }
+            { "type": "feat", "section": "鉁?Features" },
+            { "type": "fix", "section": "馃悰 Bug Fixes" },
+            { "type": "docs", "section": "馃摎 Documentation" },
+            { "type": "style", "section": "馃拕 Style Improvements" },
+            { "type": "ref", "section": "鈾伙笍 Code Refactoring" },
+            { "type": "perf", "section": "鈿?Performance Improvements" },
+            { "type": "test", "section": "鉁?Tests" },
+            { "type": "build", "section": "馃摝 Build System" },
+            { "type": "ci", "section": "馃懛 CI/CD" },
+            { "type": "chore", "section": "馃敡 Miscellaneous Changes" },
+            { "type": "imp", "section": "馃殌 Improvements" }
           ]
         },
         "parserOpts": {
