@@ -80,7 +80,8 @@ public class TumbleweedRenderer extends EntityRenderer<TumbleweedEntity> {
 
     @Override
     protected boolean shouldShowName(TumbleweedEntity entity) {
-        return entity.hasCustomName()
+        return Minecraft.renderNames()
+                && entity.hasCustomName()
                 && (entity.shouldShowName()
                 || (Minecraft.getInstance().hitResult instanceof EntityHitResult hit && hit.getEntity() == entity));
     }
