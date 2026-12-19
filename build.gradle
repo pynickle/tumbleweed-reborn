@@ -1,63 +1,36 @@
 plugins {
-    id 'dev.architectury.loom' version '1.13-SNAPSHOT' apply false
-    id 'architectury-plugin' version '3.4-SNAPSHOT'
-    id 'com.gradleup.shadow' version '9.2.2' apply false
+    id 'dev.architectury.loom-no-remap' version '1.17-SNAPSHOT' apply false
+    id 'architectury-plugin' version '3.5-SNAPSHOT'
+    id 'com.gradleup.shadow' version '9.6.1' apply false
 }
 
 architectury {
     minecraft = project.minecraft_version
 }
 
-allprojects {
-    group = rootProject.maven_group
-    version = rootProject.mod_version
+subprojects {
+    if (it.name != 'neoforge_coremods') {
+        apply plugin: 'dev.architectury.loom-no-remap'
+    }
 }
 
-subprojects {
-    apply plugin: 'dev.architectury.loom'
-    apply plugin: 'architectury-plugin'
-    apply plugin: 'maven-publish'
+allprojects {
+    apply plugin: 'java'
+
+    version = rootProject.mod_version
 
     base {
-        archivesName = "$rootProject.archives_name-$project.name"
+        archivesName = rootProject.archives_name
     }
 
-    repositories {
-        maven {
-            name = 'ParchmentMC'
-            url = 'https://maven.parchmentmc.org'
-        }
-    }
+    group = rootProject.maven_group
 
-    dependencies {
-        minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
-        mappings loom.layered() {
-            officialMojangMappings()
-            parchment("org.parchmentmc.data:parchment-${rootProject.minecraft_version}:${rootProject.parchment_version}@zip")
-        }
-    }
-
-    java {
-        withSourcesJar()
-
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
+    if (it.name != 'neoforge_coremods') {
+        apply plugin: 'architectury-plugin'
     }
 
     tasks.withType(JavaCompile).configureEach {
-        it.options.encoding = 'UTF-8'
-        it.options.release = 21
-    }
-
-    publishing {
-        publications {
-            mavenJava(MavenPublication) {
-                artifactId = base.archivesName.get()
-                from components.java
-            }
-        }
-
-        repositories {
-        }
+        options.encoding = 'UTF-8'
+        options.release = 25
     }
 }

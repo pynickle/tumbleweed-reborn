@@ -52,13 +52,4 @@ class TumbleweedPhysicsTest {
         assertEquals(0.0f, TumbleweedPhysics.fadeAlpha(80, 81, 0.5f), 1e-6f);
         assertEquals(1.0f, TumbleweedPhysics.fadeAlpha(-2, -1, 0.5f), 1e-6f);
     }
-
-    @Test
-    void quantizeAnchorCoordRoundsTo4096Grid() {
-        assertEquals(1.0, TumbleweedPhysics.quantizeAnchorCoord(1.0), 1e-12);
-        assertEquals(1.0, TumbleweedPhysics.quantizeAnchorCoord(1.0 + 0.4 / 4096.0), 1e-12);
-        assertEquals(1.0 + 1.0 / 4096.0, TumbleweedPhysics.quantizeAnchorCoord(1.0 + 0.6 / 4096.0), 1e-12);
-        assertEquals(-1.0, TumbleweedPhysics.quantizeAnchorCoord(-1.0 - 0.1 / 4096.0), 1e-12);
-        assertEquals(-1.0 - 1.0 / 4096.0, TumbleweedPhysics.quantizeAnchorCoord(-1.0 - 0.6 / 4096.0), 1e-12);
-    }
 }

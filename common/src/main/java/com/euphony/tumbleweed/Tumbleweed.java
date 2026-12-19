@@ -6,8 +6,8 @@ import com.euphony.tumbleweed.entity.TumbleweedPhysics;
 import com.euphony.tumbleweed.platform.Platform;
 import com.euphony.tumbleweed.spawning.SpawnEligibility;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -20,7 +20,9 @@ import java.util.function.Supplier;
 public final class Tumbleweed {
     public static final String MOD_ID = "tumbleweed";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-    public static final ResourceLocation ENTITY_ID = id("tumbleweed");
+    public static final Identifier ENTITY_ID = id("tumbleweed");
+    public static final ResourceKey<EntityType<?>> ENTITY_KEY =
+            ResourceKey.create(Registries.ENTITY_TYPE, ENTITY_ID);
     public static final ResourceKey<LootTable> LOOT_TABLE_KEY =
             ResourceKey.create(Registries.LOOT_TABLE, id("entities/tumbleweed"));
 
@@ -39,8 +41,8 @@ public final class Tumbleweed {
         spawnEligibility = SpawnEligibility.fromConfig(loaded);
     }
 
-    public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 
     public static TumbleweedConfig config() {

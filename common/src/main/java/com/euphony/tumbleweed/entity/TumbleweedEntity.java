@@ -1,11 +1,9 @@
 package com.euphony.tumbleweed.entity;
 
 import com.euphony.tumbleweed.Tumbleweed;
+import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -22,13 +20,15 @@ import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -76,18 +76,19 @@ public class TumbleweedEntity extends Entity {
     public TumbleweedEntity(EntityType<?> type, Level level) {
         super(type, level);
         this.blocksBuilding = true;
+        this.setRequiresPrecisePosition(true);
         refreshDimensions();
         applyVariationForId(getId());
 
-        if (this.level().isClientSide) {
+        if (this.level().isClientSide()) {
             initClient();
         }
     }
 
     private void initClient() {
-        this.rotOffsetX = 360.0f * level().random.nextFloat();
-        this.rotOffsetY = 360.0f * level().random.nextFloat();
-        this.rotOffsetZ = 360.0f * level().random.nextFloat();
+        this.rotOffsetX = 360.0f * level().getRandom().nextFloat();
+        this.rotOffsetY = 360.0f * level().getRandom().nextFloat();
+        this.rotOffsetZ = 360.0f * level().getRandom().nextFloat();
         this.quat = new Quaternionf();
         this.prevQuat = new Quaternionf();
     }
@@ -102,36 +103,35 @@ public class TumbleweedEntity extends Entity {
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
-        tag.putInt("Size", getSize());
-        tag.putBoolean("CustomWindEnabled", getCustomWindEnabled());
-        tag.putFloat("CustomWindX", getCustomWindX());
-        tag.putFloat("CustomWindZ", getCustomWindZ());
-        tag.putBoolean("Persistent", persistent);
+    protected void addAdditionalSaveData(ValueOutput output) {
+        output.putInt("Size", getSize());
+        output.putBoolean("CustomWindEnabled", getCustomWindEnabled());
+        output.putFloat("CustomWindX", getCustomWindX());
+        output.putFloat("CustomWindZ", getCustomWindZ());
+        output.putBoolean("Persistent", persistent);
 
         AABB bb = this.getBoundingBox();
-        tag.put("AABB", this.newDoubleList(bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ));
+        output.store(
+                "AABB",
+                Codec.DOUBLE.listOf(),
+                List.of(bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ)
+        );
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
-        if (tag.contains("Size", Tag.TAG_ANY_NUMERIC)) {
-            this.entityData.set(SIZE, tag.getInt("Size"));
-        }
-        this.entityData.set(CUSTOM_WIND_ENABLED, tag.getBoolean("CustomWindEnabled"));
-        this.entityData.set(CUSTOM_WIND_X, tag.getFloat("CustomWindX"));
-        this.entityData.set(CUSTOM_WIND_Z, tag.getFloat("CustomWindZ"));
-        this.persistent = tag.getBoolean("Persistent");
+    protected void readAdditionalSaveData(ValueInput input) {
+        input.getInt("Size").ifPresent(size -> this.entityData.set(SIZE, size));
+        this.entityData.set(CUSTOM_WIND_ENABLED, input.getBooleanOr("CustomWindEnabled", false));
+        this.entityData.set(CUSTOM_WIND_X, input.getFloatOr("CustomWindX", 0.0f));
+        this.entityData.set(CUSTOM_WIND_Z, input.getFloatOr("CustomWindZ", 0.0f));
+        this.persistent = input.getBooleanOr("Persistent", false);
 
-        if (tag.contains("AABB", Tag.TAG_LIST)) {
-            ListTag aabb = tag.getList("AABB", Tag.TAG_DOUBLE);
-            if (aabb.size() == 6) {
-                setBoundingBox(new AABB(
-                        aabb.getDouble(0), aabb.getDouble(1), aabb.getDouble(2),
-                        aabb.getDouble(3), aabb.getDouble(4), aabb.getDouble(5)
-                ));
-            }
-        }
+        input.read("AABB", Codec.DOUBLE.listOf())
+                .filter(coords -> coords.size() == 6)
+                .ifPresent(coords -> setBoundingBox(new AABB(
+                        coords.get(0), coords.get(1), coords.get(2),
+                        coords.get(3), coords.get(4), coords.get(5)
+                )));
     }
 
     @Override
@@ -146,7 +146,7 @@ public class TumbleweedEntity extends Entity {
     public EntityDimensions getDimensions(Pose pose) {
         int size = this.getSize();
         float height = TumbleweedPhysics.hitboxSize(size);
-        float width = level().isClientSide ? TumbleweedPhysics.clientHitboxWidth(size) : height;
+        float width = level().isClientSide() ? TumbleweedPhysics.clientHitboxWidth(size) : height;
         return EntityDimensions.scalable(width, height);
     }
 
@@ -178,7 +178,7 @@ public class TumbleweedEntity extends Entity {
 
         this.prevFadeProgress = this.fadeProgress;
 
-        if (this.level().isClientSide) {
+        if (this.level().isClientSide()) {
             preTickClient();
         }
 
@@ -205,7 +205,7 @@ public class TumbleweedEntity extends Entity {
             this.setDeltaMovement(windX, getDeltaMovement().y, windZ);
         }
 
-        if (this.level().isClientSide) {
+        if (this.level().isClientSide()) {
             tickClient();
         }
 
@@ -218,7 +218,7 @@ public class TumbleweedEntity extends Entity {
 
         collideWithNearbyEntities();
 
-        if (!this.level().isClientSide) {
+        if (!this.level().isClientSide()) {
             this.age += (horizontalCollision || isInWater()) ? 8 : 1;
 
             if (this.age > this.lifetime && this.fadeProgress == 0) {
@@ -312,26 +312,31 @@ public class TumbleweedEntity extends Entity {
     }
 
     @Override
-    public InteractionResult interact(Player player, InteractionHand hand) {
+    public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
         ItemStack stack = player.getItemInHand(hand);
         if (stack.is(Items.NAME_TAG) && stack.has(DataComponents.CUSTOM_NAME)) {
-            if (!level().isClientSide) {
+            if (!level().isClientSide()) {
                 setCustomName(stack.getHoverName());
                 persistent = true;
                 stack.consume(1, player);
             }
-            return InteractionResult.sidedSuccess(level().isClientSide);
+            return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if (this.isInvulnerableTo(source)) {
+    public boolean hurtClient(DamageSource source) {
+        return !this.isInvulnerableToBase(source);
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel serverLevel, DamageSource source, float amount) {
+        if (this.isInvulnerableToBase(source)) {
             return false;
         }
 
-        if (this.isAlive() && !this.level().isClientSide) {
+        if (this.isAlive()) {
             this.remove(RemovalReason.KILLED);
 
             SoundType sound = SoundType.GRASS;
@@ -344,7 +349,7 @@ public class TumbleweedEntity extends Entity {
 
             if (Tumbleweed.config().enableDrops()
                     && (killer instanceof Player || !Tumbleweed.config().dropOnlyByPlayer())) {
-                dropFromLootTable(source);
+                dropFromLootTable(serverLevel, source);
             }
         }
 
@@ -353,8 +358,8 @@ public class TumbleweedEntity extends Entity {
 
     @Nullable
     @Override
-    public ItemEntity spawnAtLocation(ItemStack itemStack, float yOffset) {
-        ItemEntity item = super.spawnAtLocation(itemStack, yOffset);
+    public ItemEntity spawnAtLocation(ServerLevel level, ItemStack itemStack, Vec3 offset) {
+        ItemEntity item = super.spawnAtLocation(level, itemStack, offset);
         if (item == null) {
             return null;
         }
@@ -362,12 +367,10 @@ public class TumbleweedEntity extends Entity {
         return item;
     }
 
-    protected void dropFromLootTable(DamageSource damageSource) {
-        if (!(this.level() instanceof ServerLevel serverLevel)) {
-            return;
-        }
+    protected void dropFromLootTable(ServerLevel serverLevel, DamageSource damageSource) {
         LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(Tumbleweed.LOOT_TABLE_KEY);
-        lootTable.getRandomItems(createLootParams(serverLevel, damageSource)).forEach(this::spawnAtLocation);
+        lootTable.getRandomItems(createLootParams(serverLevel, damageSource))
+                .forEach(stack -> this.spawnAtLocation(serverLevel, stack));
     }
 
     protected LootParams createLootParams(ServerLevel serverLevel, DamageSource damageSource) {
@@ -385,7 +388,13 @@ public class TumbleweedEntity extends Entity {
 
     @Override
     public boolean skipAttackInteraction(Entity attacker) {
-        return attacker instanceof Player player && this.hurt(damageSources().playerAttack(player), 0.0F);
+        if (attacker instanceof Player player) {
+            if (this.level() instanceof ServerLevel serverLevel) {
+                return this.hurtServer(serverLevel, damageSources().playerAttack(player), 0.0F);
+            }
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -393,9 +402,9 @@ public class TumbleweedEntity extends Entity {
         this.playSound(SoundEvents.GRASS_STEP, 0.15f, 1.0f);
     }
 
-    public boolean canTumbleweedTrample() {
-        return level().random.nextFloat() < 0.7F
-                && level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)
+    public boolean canTumbleweedTrample(ServerLevel serverLevel) {
+        return serverLevel.getRandom().nextFloat() < 0.7F
+                && serverLevel.getGameRules().get(GameRules.MOB_GRIEFING)
                 && Tumbleweed.config().damageCrops();
     }
 
@@ -412,9 +421,9 @@ public class TumbleweedEntity extends Entity {
         );
 
         for (Entity entity : nearby) {
-            if (!this.level().isClientSide
+            if (!this.level().isClientSide()
                     && entity instanceof AbstractMinecart minecart
-                    && minecart.getMinecartType() == AbstractMinecart.Type.RIDEABLE
+                    && minecart.isRideable()
                     && minecart.getDeltaMovement().horizontalDistanceSqr() > 0.01D
                     && minecart.getPassengers().isEmpty()
                     && this.getVehicle() == null) {

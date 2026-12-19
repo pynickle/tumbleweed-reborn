@@ -1,7 +1,6 @@
 package com.euphony.tumbleweed.client;
 
-import com.euphony.tumbleweed.entity.TumbleweedEntity;
-import net.minecraft.client.model.HierarchicalModel;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
@@ -9,12 +8,11 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 
-public class TumbleweedModel extends HierarchicalModel<TumbleweedEntity> {
-    private final ModelPart root;
-
+public class TumbleweedModel extends EntityModel<TumbleweedRenderState> {
     public TumbleweedModel(ModelPart root) {
-        this.root = root;
+        super(root, RenderTypes::entityTranslucent);
     }
 
     public static LayerDefinition createLayer() {
@@ -58,21 +56,5 @@ public class TumbleweedModel extends HierarchicalModel<TumbleweedEntity> {
         );
 
         return LayerDefinition.create(mesh, 16, 16);
-    }
-
-    @Override
-    public void setupAnim(
-            TumbleweedEntity entity,
-            float limbSwing,
-            float limbSwingAmount,
-            float ageInTicks,
-            float netHeadYaw,
-            float headPitch
-    ) {
-    }
-
-    @Override
-    public ModelPart root() {
-        return root;
     }
 }

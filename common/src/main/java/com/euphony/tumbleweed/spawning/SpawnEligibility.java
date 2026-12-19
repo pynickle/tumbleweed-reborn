@@ -5,8 +5,8 @@ import com.euphony.tumbleweed.config.TumbleweedConfig;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -61,11 +61,11 @@ public final class SpawnEligibility {
             Set<ResourceKey<T>> keys = new HashSet<>();
             List<TagKey<T>> tags = new ArrayList<>();
             for (ResourceEntrySpec spec : specs) {
-                ResourceLocation location = ResourceLocation.fromNamespaceAndPath(spec.namespace(), spec.path());
+                Identifier identifier = Identifier.fromNamespaceAndPath(spec.namespace(), spec.path());
                 if (spec.isTag()) {
-                    tags.add(TagKey.create(registry, location));
+                    tags.add(TagKey.create(registry, identifier));
                 } else {
-                    keys.add(ResourceKey.create(registry, location));
+                    keys.add(ResourceKey.create(registry, identifier));
                 }
             }
             return new EntryMatcher<>(Set.copyOf(keys), List.copyOf(tags));

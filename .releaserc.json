@@ -55,10 +55,10 @@
     [
       "semantic-release-minecraft",
       {
-        "game_versions": ["1.21.1"],
+        "game_versions": ["26.1", "26.1.1", "26.1.2"],
         "mod_loaders": "${ loader }",
-        "display_name": "[${ name } 1.21.1] ${ nextRelease.version }",
-        "glob": "${ loader }/build/libs/tumbleweed_reborn-${ loader }-${ nextRelease.version }.jar",
+        "display_name": "[${ name } 26.1.2] ${ nextRelease.version }",
+        "glob": "${ loader }/build/libs/tumbleweed_reborn-${ nextRelease.version }.jar",
         "strategies": [
           {
             "loader": "fabric",
@@ -71,7 +71,7 @@
         ],
         "curseforge": {
           "project_id": "1886279",
-          "java_versions": 21,
+          "java_versions": 25,
           "environments": ["client", "server"]
         },
         "modrinth": {

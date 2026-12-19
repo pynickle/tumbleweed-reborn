@@ -11,7 +11,6 @@ public final class TumbleweedPhysics {
     public static final double DEFAULT_WIND_X = -1.0 / 16.0;
     public static final double DEFAULT_WIND_Z = -1.0 / 16.0;
     private static final double STRONG_WIND_THRESHOLD_SQR = 0.05 * 0.05;
-    private static final double QUANTIZE_SCALE = 4096.0;
 
     private TumbleweedPhysics() {
     }
@@ -50,9 +49,5 @@ public final class TumbleweedPhysics {
         float interpolated = prevFadeProgress + (fadeProgress - prevFadeProgress) * partialTicks;
         float alpha = 1.0f - interpolated / (float) FADE_TIME;
         return Math.max(0.0f, Math.min(1.0f, alpha));
-    }
-
-    public static double quantizeAnchorCoord(double coord) {
-        return Math.round(coord * QUANTIZE_SCALE) / QUANTIZE_SCALE;
     }
 }

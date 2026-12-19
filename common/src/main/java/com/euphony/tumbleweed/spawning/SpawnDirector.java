@@ -6,11 +6,14 @@ import com.euphony.tumbleweed.entity.TumbleweedEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.util.profiling.Profiler;
+import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.util.ArrayList;
@@ -26,9 +29,10 @@ public final class SpawnDirector {
     public static void onServerLevelTick(ServerLevel level) {
         EntityType<TumbleweedEntity> type = Tumbleweed.entityType();
         if (SpawnRules.shouldRunSpawnCycle(level.getGameTime())) {
-            level.getProfiler().push("spawn_tumbleweed");
+            ProfilerFiller profiler = Profiler.get();
+            profiler.push("spawn_tumbleweed");
             trySpawn(type, level);
-            level.getProfiler().pop();
+            profiler.pop();
         }
 
         List<? extends TumbleweedEntity> existing = level.getEntities(type, t -> true);
@@ -38,7 +42,7 @@ public final class SpawnDirector {
     }
 
     private static void trySpawn(EntityType<TumbleweedEntity> type, ServerLevel level) {
-        if (!level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) {
+        if (!level.getGameRules().get(GameRules.SPAWN_MOBS)) {
             return;
         }
 
@@ -97,7 +101,7 @@ public final class SpawnDirector {
         List<ChunkPos> chunkList = new ArrayList<>(eligibleChunks);
         Collections.shuffle(chunkList);
 
-        BlockPos worldSpawn = level.getSharedSpawnPos();
+        BlockPos worldSpawn = level.getRespawnData().pos();
         int current = level.getEntities(type, e -> true).size();
         int max = SpawnRules.maxTumbleweeds(config.maxPerPlayer(), eligibleChunks.size());
 
@@ -106,26 +110,26 @@ public final class SpawnDirector {
                 break;
             }
 
-            if (level.random.nextDouble() > config.spawnChance()) {
+            if (level.getRandom().nextDouble() > config.spawnChance()) {
                 continue;
             }
 
             int interiorSpan = 16 - 2 * SpawnRules.SEARCH_RADIUS;
-            int baseX = chunk.getMinBlockX() + SpawnRules.SEARCH_RADIUS + level.random.nextInt(interiorSpan);
-            int baseZ = chunk.getMinBlockZ() + SpawnRules.SEARCH_RADIUS + level.random.nextInt(interiorSpan);
+            int baseX = chunk.getMinBlockX() + SpawnRules.SEARCH_RADIUS + level.getRandom().nextInt(interiorSpan);
+            int baseZ = chunk.getMinBlockZ() + SpawnRules.SEARCH_RADIUS + level.getRandom().nextInt(interiorSpan);
 
             BlockPos spawnerPos = findSpawnerBlock(level, eligibility, baseX, baseZ);
             if (spawnerPos == null) {
                 continue;
             }
 
-            int packSize = SpawnRules.rollPackSize(level.random.nextFloat());
+            int packSize = SpawnRules.rollPackSize(level.getRandom().nextFloat());
             int packSpawned = 0;
 
             for (int attempt = 0; attempt < SpawnRules.SPAWN_ATTEMPTS; attempt++) {
-                int x = spawnerPos.getX() + level.random.nextInt(5) - level.random.nextInt(5);
-                int y = spawnerPos.getY() + level.random.nextInt(2) - level.random.nextInt(2);
-                int z = spawnerPos.getZ() + level.random.nextInt(5) - level.random.nextInt(5);
+                int x = spawnerPos.getX() + level.getRandom().nextInt(5) - level.getRandom().nextInt(5);
+                int y = spawnerPos.getY() + level.getRandom().nextInt(2) - level.getRandom().nextInt(2);
+                int z = spawnerPos.getZ() + level.getRandom().nextInt(5) - level.getRandom().nextInt(5);
                 BlockPos candidatePos = new BlockPos(x, y, z);
 
                 if (!level.isPositionEntityTicking(candidatePos)) {
@@ -142,14 +146,14 @@ public final class SpawnDirector {
                     continue;
                 }
 
-                TumbleweedEntity entity = type.create(level);
+                TumbleweedEntity entity = type.create(level, EntitySpawnReason.NATURAL);
                 if (entity == null) {
                     continue;
                 }
-                entity.setSize(level.random.nextInt(5) - 2);
-                entity.moveTo(
+                entity.setSize(level.getRandom().nextInt(5) - 2);
+                entity.snapTo(
                         x + 0.5,
-                        y + 0.5 + 0.5 * level.random.nextDouble(),
+                        y + 0.5 + 0.5 * level.getRandom().nextDouble(),
                         z + 0.5,
                         0.0f,
                         0.0f
@@ -176,7 +180,8 @@ public final class SpawnDirector {
                         new BlockPos(baseX + dx, 0, baseZ + dz)
                 );
                 BlockState state = level.getBlockState(check);
-                if (eligibility.matchesSpawnerBlock(state.getBlockHolder()) && level.canSeeSkyFromBelowWater(check)) {
+                if (eligibility.matchesSpawnerBlock(state.typeHolder())
+                        && level.canSeeSkyFromBelowWater(check)) {
                     return check;
                 }
             }

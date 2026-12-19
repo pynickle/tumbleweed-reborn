@@ -6,8 +6,8 @@ Multi-loader Minecraft mod (Fabric + NeoForge) built with Architectury Loom and 
 
 | Branch | Minecraft | Semver Line | Java | Gradle | Loom |
 | --- | --- | --- | --- | --- | --- |
-| `mc-1.21.1` *(initial on `master`)* | `1.21.1` | `1.x.x` | Java 21 | `8.14.8` | `dev.architectury.loom` `1.13-SNAPSHOT` (remapped) |
-| `mc-26.1.2` | `26.1.2` | `2.x.x` | Java 25 | `9.9.3` | `dev.architectury.loom-no-remap` `1.17-SNAPSHOT` |
+| `mc-1.21.1` | `1.21.1` | `1.x.x` | Java 21 | `8.14.8` | `dev.architectury.loom` `1.13-SNAPSHOT` (remapped) |
+| `mc-26.1.2` *(current on `master`)* | `26.1.2` | `2.x.x` | Java 25 | `9.9.3` | `dev.architectury.loom-no-remap` `1.17-SNAPSHOT` |
 | `mc-26.2` | `26.2` | `3.x.x` | Java 25 | `9.9.3` | `dev.architectury.loom-no-remap` `1.17-SNAPSHOT` |
 | `master` *(final target)* | `26.4` | `4.x.x` | Java 25 | `9.9.3` | `dev.architectury.loom-no-remap` `1.17-SNAPSHOT` |
 
