@@ -77,11 +77,11 @@ public class TumbleweedRenderer extends EntityRenderer<TumbleweedEntity, Tumblew
         poseStack.scale(state.scale, state.scale, state.scale);
         poseStack.scale(1.0f, state.stretch, 1.0f);
 
-        poseStack.mulPose(state.rotation);
+        poseStack.rotate(state.rotation);
 
-        poseStack.mulPose(Axis.XP.rotationDegrees(state.rotOffsetX));
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.rotOffsetY));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(state.rotOffsetZ));
+        poseStack.rotateDegrees(Axis.XP, state.rotOffsetX);
+        poseStack.rotateDegrees(Axis.YP, state.rotOffsetY);
+        poseStack.rotateDegrees(Axis.ZP, state.rotOffsetZ);
 
         int color = ARGB.colorFromFloat(state.alpha, 1.0f, 1.0f, 1.0f);
         submitNodeCollector.submitModel(
@@ -93,8 +93,7 @@ public class TumbleweedRenderer extends EntityRenderer<TumbleweedEntity, Tumblew
                 OverlayTexture.NO_OVERLAY,
                 color,
                 null,
-                state.outlineColor,
-                null
+                state.outlineColor
         );
 
         poseStack.popPose();

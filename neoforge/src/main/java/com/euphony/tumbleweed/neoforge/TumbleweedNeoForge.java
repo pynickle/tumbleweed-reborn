@@ -18,7 +18,7 @@ public final class TumbleweedNeoForge {
     private static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
             DeferredRegister.create(Registries.ENTITY_TYPE, Tumbleweed.MOD_ID);
 
-    private static final DeferredHolder<EntityType<?>, EntityType<TumbleweedEntity>> TUMBLEWEED =
+    public static final DeferredHolder<EntityType<?>, EntityType<TumbleweedEntity>> TUMBLEWEED =
             ENTITY_TYPES.register(
                     "tumbleweed",
                     () -> Tumbleweed.createEntityTypeBuilder().build(Tumbleweed.ENTITY_KEY)

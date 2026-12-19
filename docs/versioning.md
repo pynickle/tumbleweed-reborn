@@ -69,5 +69,8 @@ Tumbleweed Reborn maintains one dedicated Git branch per supported Minecraft ver
 
 - `pack.mcmeta` `min_format` / `max_format` -> `[104, 0]`.
 - `FarmlandBlock.turnToDirt` removed -> call instance method `((FarmlandBlock) (Object) this).turnToBaseBlock(entity, state, level, pos)`.
-- `OrderedSubmitNodeCollector.submitModel` dropped the trailing `CrumblingOverlay` parameter (7 args instead of 8).
+- `OrderedSubmitNodeCollector.submitModel` dropped the trailing `CrumblingOverlay` parameter (tinted overload: 9 args instead of 10, `TextureAtlasSprite` -> `UvMapping`; untinted: 7 args instead of 8).
+- `PoseStack.mulPose(Quaternionf)` removed -> use `poseStack.rotate(Quaternionfc)` and `poseStack.rotateDegrees(Axis, float)`.
+- `SoundType` and `SoundEvents.GRASS_STEP` replaced by `BlockSoundSet` / `BlockSoundCollection` -> use `SoundEvents.GRASS.breakSound()` and `SoundEvents.GRASS.stepSound()`.
+- Entity renderers moved to `BuiltInClientRegistries.ENTITY_RENDERER` / `ClientRegistries.ENTITY_RENDERER` -> register via `Registry.register(...)` on Fabric and `DependentDeferredRegister.createEntityRenderers(...)` on NeoForge (`EntityRenderersEvent.RegisterRenderers` removed).
 - `Entity.hurtMarked` renamed to `Entity.syncVelocity`.

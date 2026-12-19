@@ -26,7 +26,7 @@ public class FarmlandBlockMixin {
         if (level instanceof ServerLevel serverLevel
                 && entity instanceof TumbleweedEntity tumbleweed
                 && tumbleweed.canTumbleweedTrample(serverLevel)) {
-            FarmlandBlock.turnToDirt(entity, state, level, pos);
+            ((FarmlandBlock) (Object) this).turnToBaseBlock(entity, state, level, pos);
         }
     }
 }

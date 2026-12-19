@@ -24,7 +24,6 @@ import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.storage.ValueInput;
@@ -340,8 +339,7 @@ public class TumbleweedEntity extends Entity {
         if (this.isAlive()) {
             this.remove(RemovalReason.KILLED);
 
-            SoundType sound = SoundType.GRASS;
-            this.playSound(sound.getBreakSound(), (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+            SoundEvents.GRASS.breakSound().ifPresent(sound -> this.playSound(sound, 1.0F, 0.8F));
 
             Entity killer = source.getEntity();
             if (killer instanceof Player player) {
@@ -400,7 +398,7 @@ public class TumbleweedEntity extends Entity {
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        this.playSound(SoundEvents.GRASS_STEP, 0.15f, 1.0f);
+        SoundEvents.GRASS.stepSound().ifPresent(sound -> this.playSound(sound, 0.15F, 1.0F));
     }
 
     public boolean canTumbleweedTrample(ServerLevel serverLevel) {
@@ -430,7 +428,7 @@ public class TumbleweedEntity extends Entity {
                     && this.getVehicle() == null) {
                 this.startRiding(minecart);
                 this.setDeltaMovement(getDeltaMovement().add(0.0, 0.25, 0.0));
-                this.hurtMarked = true;
+                this.syncVelocity = true;
             }
 
             entity.push(this);
