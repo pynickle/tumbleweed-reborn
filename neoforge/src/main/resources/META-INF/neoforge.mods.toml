@@ -1,0 +1,31 @@
+modLoader = "javafml"
+loaderVersion = "[2,)"
+issueTrackerURL = "https://github.com/pynickle/tumbleweed-reborn/issues"
+license = "LGPL-3.0-only"
+
+[[mods]]
+modId = "tumbleweed"
+version = "${version}"
+displayName = "Tumbleweed Reborn"
+authors = "konwboj, ENC_Euphony"
+description = '''
+Adds wind-blown tumbleweeds that roll across deserts and badlands, drop random loot when broken, hop into minecarts, and more.
+'''
+logoFile = "icon.png"
+
+[[dependencies.tumbleweed]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.tumbleweed]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[mixins]]
+config = "tumbleweed.mixins.json"
