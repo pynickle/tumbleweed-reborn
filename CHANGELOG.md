@@ -1,3 +1,17 @@
+## [3.0.0](https://github.com/pynickle/tumbleweed-reborn/compare/v2.0.0...v3.0.0) (2026-12-19)
+
+### ⚠ BREAKING CHANGES
+
+* port to 26.2
+
+### ✨ Features
+
+* port to 26.2 ([53d8fe6](https://github.com/pynickle/tumbleweed-reborn/commit/53d8fe67ad3d08637d47099a332007f475260ea6))
+
+### 🐛 Bug Fixes
+
+* resolve 26.2 client entity ID, loot predicate, and NeoForge iconFile issues ([2d5857a](https://github.com/pynickle/tumbleweed-reborn/commit/2d5857addfeadc038e3179b10ac3a841f330b4be))
+
 ## [2.0.0](https://github.com/pynickle/tumbleweed-reborn/compare/v1.0.0...v2.0.0) (2026-12-19)
 
 ### ⚠ BREAKING CHANGES
