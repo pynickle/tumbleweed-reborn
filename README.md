@@ -34,8 +34,8 @@ Adds wind-blown tumbleweeds that roll across deserts and badlands, drop random l
 | Branch | Minecraft | Major Line | Loaders | Java |
 | --- | --- | --- | --- | --- |
 | `mc-1.21.1` | `1.21.1` | `1.x.x` | Fabric, NeoForge | Java 21 |
-| `mc-26.1.2` *(current on `master`)* | `26.1`–`26.1.2` | `2.x.x` | Fabric, NeoForge | Java 25 |
-| `mc-26.2` *(planned)* | `26.2` | `3.x.x` | Fabric, NeoForge | Java 25 |
+| `mc-26.1.2` | `26.1`–`26.1.2` | `2.x.x` | Fabric, NeoForge | Java 25 |
+| `mc-26.2` *(current on `master`)* | `26.2` | `3.x.x` | Fabric, NeoForge | Java 25 |
 | `master` *(target)* | `26.4` | `4.x.x` | Fabric, NeoForge | Java 25 |
 
 ## Building

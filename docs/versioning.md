@@ -60,6 +60,7 @@ Tumbleweed Reborn maintains one dedicated Git branch per supported Minecraft ver
 
 - `pack.mcmeta` `min_format` / `max_format` -> `[88, 0]`.
 - `OrderedSubmitNodeCollector.submitNameTag` dropped `distanceToCameraSq`; `extractNameTags` extracted on `EntityRenderer`.
+- `Minecraft.renderNames()` removed -> use `!Minecraft.getInstance().gui.hud.isHidden()`.
 
 ### `26.2` -> `26.4`
 

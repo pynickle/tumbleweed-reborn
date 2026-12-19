@@ -104,7 +104,7 @@ public class TumbleweedRenderer extends EntityRenderer<TumbleweedEntity, Tumblew
 
     @Override
     protected boolean shouldShowName(TumbleweedEntity entity, double distanceToCameraSq) {
-        return Minecraft.renderNames()
+        return !Minecraft.getInstance().gui.hud.isHidden()
                 && entity.hasCustomName()
                 && (entity.shouldShowName()
                 || (Minecraft.getInstance().hitResult instanceof EntityHitResult hit && hit.getEntity() == entity));
