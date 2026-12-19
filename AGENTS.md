@@ -42,7 +42,7 @@ When modifying mixins on `1.21.1`, run `.\gradlew :fabric:build :neoforge:build`
 | `entity/` | `TumbleweedEntity`, `TumbleweedPhysics` (pure tested math), and `ShootTumbleweedGoal`. |
 | `spawning/` | `SpawnDirector`, `SpawnEligibility`, and `SpawnRules` (pure tested cap/eligibility math). |
 | `network/` | `AnchorPayload` (`1.21.1` only; removed on `26.x`, see `docs/adr/0002-position-sync-by-minecraft-generation.md`). |
-| `client/` | `TumbleweedModel`, `TumbleweedRenderer`, and `TumbleweedClientHandlers` (strictly client-only; never load from server paths). |
+| `client/` | `TumbleweedModel`, `TumbleweedRenderer`, `TumbleweedRenderState` (`26.x`), and `TumbleweedClientHandlers` (`1.21.1` only) — strictly client-only; never load from server paths. |
 | `mixin/` | Mixins registered in `tumbleweed.mixins.json`; prefix all injectors and accessors with `tumbleweed$`. |
 | `platform/` | `TumbleweedPlatform` `ServiceLoader` SPI and `Platform` static facade. |
 

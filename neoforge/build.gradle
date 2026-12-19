@@ -2,15 +2,6 @@ plugins {
     id 'com.gradleup.shadow'
 }
 
-configurations {
-    shadowCommon
-    dev
-}
-
-artifacts {
-    dev(jar)
-}
-
 architectury {
     platformSetupLoomIde()
     neoForge()

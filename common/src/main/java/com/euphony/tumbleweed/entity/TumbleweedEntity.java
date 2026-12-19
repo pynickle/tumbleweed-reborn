@@ -392,7 +392,7 @@ public class TumbleweedEntity extends Entity {
             if (this.level() instanceof ServerLevel serverLevel) {
                 return this.hurtServer(serverLevel, damageSources().playerAttack(player), 0.0F);
             }
-            return true;
+            return this.hurtClient(damageSources().playerAttack(player));
         }
         return false;
     }

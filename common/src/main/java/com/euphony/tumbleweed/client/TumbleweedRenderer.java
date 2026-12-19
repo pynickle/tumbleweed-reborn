@@ -44,8 +44,6 @@ public class TumbleweedRenderer extends EntityRenderer<TumbleweedEntity, Tumblew
         state.alpha = TumbleweedPhysics.fadeAlpha(entity.prevFadeProgress, entity.fadeProgress, partialTicks);
         state.scale = TumbleweedPhysics.renderScale(entity.getSize());
         state.stretch = Mth.lerp(partialTicks, entity.prevStretch, entity.stretch);
-        state.bbWidth = entity.getBbWidth();
-        state.bbHeight = entity.getBbHeight();
         if (entity.prevQuat != null && entity.quat != null) {
             entity.prevQuat.slerp(entity.quat, partialTicks, state.rotation);
         } else {
@@ -58,7 +56,7 @@ public class TumbleweedRenderer extends EntityRenderer<TumbleweedEntity, Tumblew
 
     @Override
     protected float getShadowRadius(TumbleweedRenderState state) {
-        return state.bbWidth * 0.5f;
+        return state.boundingBoxWidth * 0.5f;
     }
 
     @Override
@@ -75,7 +73,7 @@ public class TumbleweedRenderer extends EntityRenderer<TumbleweedEntity, Tumblew
     ) {
         poseStack.pushPose();
 
-        poseStack.translate(0.0f, state.bbHeight * 0.3f, 0.0f);
+        poseStack.translate(0.0f, state.boundingBoxHeight * 0.3f, 0.0f);
         poseStack.scale(state.scale, state.scale, state.scale);
         poseStack.scale(1.0f, state.stretch, 1.0f);
 
@@ -106,7 +104,8 @@ public class TumbleweedRenderer extends EntityRenderer<TumbleweedEntity, Tumblew
 
     @Override
     protected boolean shouldShowName(TumbleweedEntity entity, double distanceToCameraSq) {
-        return entity.hasCustomName()
+        return Minecraft.renderNames()
+                && entity.hasCustomName()
                 && (entity.shouldShowName()
                 || (Minecraft.getInstance().hitResult instanceof EntityHitResult hit && hit.getEntity() == entity));
     }

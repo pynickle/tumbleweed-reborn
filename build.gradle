@@ -9,9 +9,7 @@ architectury {
 }
 
 subprojects {
-    if (it.name != 'neoforge_coremods') {
-        apply plugin: 'dev.architectury.loom-no-remap'
-    }
+    apply plugin: 'dev.architectury.loom-no-remap'
 }
 
 allprojects {
@@ -25,9 +23,7 @@ allprojects {
 
     group = rootProject.maven_group
 
-    if (it.name != 'neoforge_coremods') {
-        apply plugin: 'architectury-plugin'
-    }
+    apply plugin: 'architectury-plugin'
 
     tasks.withType(JavaCompile).configureEach {
         options.encoding = 'UTF-8'
