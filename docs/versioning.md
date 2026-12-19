@@ -75,3 +75,4 @@ Tumbleweed Reborn maintains one dedicated Git branch per supported Minecraft ver
 - Entity renderers moved to `BuiltInClientRegistries.ENTITY_RENDERER` / `ClientRegistries.ENTITY_RENDERER` -> register via `Registry.register(...)` on Fabric and `DependentDeferredRegister.createEntityRenderers(...)` on NeoForge (`EntityRenderersEvent.RegisterRenderers` removed).
 - Loot table JSON schema: `TagEntry` changed `name` to `items` (requiring leading `#` for tags); `LootPoolEntryContainer` replaced `conditions` array with singular `condition`; `LootItemCondition` discriminator changed from `condition` to `type`.
 - `Entity.hurtMarked` renamed to `Entity.syncVelocity`.
+- `Entity.move` enforces `Entity.getMoveSimulationType()` (defaults to `AUTHORITATIVE_SIDE`, throwing `IllegalStateException` in dev when called client-side) -> override `getMoveSimulationType()` to return `MoveSimulationType.SERVER_AND_CLIENT` for client-predicted entities.
