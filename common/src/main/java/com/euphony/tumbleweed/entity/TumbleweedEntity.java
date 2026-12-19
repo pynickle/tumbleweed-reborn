@@ -57,8 +57,8 @@ public class TumbleweedEntity extends Entity {
     public int fadeProgress;
     public int prevFadeProgress;
     private boolean persistent;
-    private double windMod;
-    private int lifetime;
+    private double windMod = 1.0;
+    private int lifetime = 2 * 60 * 20;
     private float angularX;
     private float angularZ;
     public float stretch = 1.0f;
@@ -78,10 +78,11 @@ public class TumbleweedEntity extends Entity {
         this.blocksBuilding = true;
         this.setRequiresPrecisePosition(true);
         refreshDimensions();
-        applyVariationForId(getId());
 
         if (this.level().isClientSide()) {
             initClient();
+        } else if (this.level() instanceof ServerLevel) {
+            applyVariationForId(getId());
         }
     }
 

@@ -11,7 +11,7 @@ authors = "konwboj, ENC_Euphony"
 description = '''
 Adds wind-blown tumbleweeds that roll across deserts and badlands, drop random loot when broken, hop into minecarts, and more.
 '''
-logoFile = "icon.png"
+iconFile = "icon.png"
 
 [[dependencies.tumbleweed]]
 modId = "neoforge"

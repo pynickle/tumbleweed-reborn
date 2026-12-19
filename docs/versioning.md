@@ -61,6 +61,9 @@ Tumbleweed Reborn maintains one dedicated Git branch per supported Minecraft ver
 - `pack.mcmeta` `min_format` / `max_format` -> `[88, 0]`.
 - `OrderedSubmitNodeCollector.submitNameTag` dropped `distanceToCameraSq`; `extractNameTags` extracted on `EntityRenderer`.
 - `Minecraft.renderNames()` removed -> use `!Minecraft.getInstance().gui.hud.isHidden()`.
+- `Entity.getId()` throws `IllegalStateException` before ID assignment (`Level.getNextEntityId()` returns `0` on client; only `ServerLevel` assigns IDs in constructor) -> avoid calling `getId()` in client entity constructors and react in `setId(int)`.
+- `EntityPredicate` JSON key `type` renamed to `entity_type` (`EntitySubPredicates` dispatched map) -> update loot table `minecraft:entity_properties` predicates.
+- NeoForge `neoforge.mods.toml` deprecated `logoFile` -> replace with `iconFile` (for square icons) or `bannerFile`.
 
 ### `26.2` -> `26.4`
 
