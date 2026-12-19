@@ -1,3 +1,17 @@
+## [2.0.0](https://github.com/pynickle/tumbleweed-reborn/compare/v1.0.0...v2.0.0) (2026-12-19)
+
+### ⚠ BREAKING CHANGES
+
+* port to 26.1.2
+
+### ✨ Features
+
+* port to 26.1.2 ([7382ccd](https://github.com/pynickle/tumbleweed-reborn/commit/7382ccdcedba5bf791a36aad74e435c96d25930e))
+
+### 🐛 Bug Fixes
+
+* address code-review findings for 26.1.2 port ([9b154d8](https://github.com/pynickle/tumbleweed-reborn/commit/9b154d84558aeee42f0aa03192cf71766b8d2a2e))
+
 ## 1.0.0 (2026-12-19)
 
 ### ✨ Features
