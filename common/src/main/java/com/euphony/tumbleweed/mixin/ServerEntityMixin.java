@@ -45,7 +45,7 @@ public class ServerEntityMixin {
             CallbackInfo ci
     ) {
         if (entity instanceof TumbleweedEntity) {
-            this.tickCount = 30;
+            this.tickCount = updateInterval;
             this.positionCodec.setBase(tumbleweed$quantize(this.positionCodec.getBase()));
         }
     }
@@ -60,7 +60,9 @@ public class ServerEntityMixin {
     @Inject(method = "addPairing", at = @At("RETURN"))
     private void tumbleweed$afterAddPairing(ServerPlayer player, CallbackInfo ci) {
         if (this.entity instanceof TumbleweedEntity) {
-            Platform.sendAnchorSync(player, new AnchorPayload(this.entity.getId(), this.positionCodec.getBase()));
+            Vec3 quantizedBase = tumbleweed$quantize(this.positionCodec.getBase());
+            this.positionCodec.setBase(quantizedBase);
+            Platform.sendAnchorSync(player, new AnchorPayload(this.entity.getId(), quantizedBase));
         }
     }
 

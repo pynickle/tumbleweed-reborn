@@ -53,6 +53,6 @@ public final class TumbleweedPhysics {
     }
 
     public static double quantizeAnchorCoord(double coord) {
-        return Math.floor(coord * QUANTIZE_SCALE) / QUANTIZE_SCALE;
+        return Math.round(coord * QUANTIZE_SCALE) / QUANTIZE_SCALE;
     }
 }

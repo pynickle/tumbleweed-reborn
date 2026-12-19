@@ -1,7 +1,6 @@
 package com.euphony.tumbleweed.entity;
 
 import com.euphony.tumbleweed.Tumbleweed;
-import com.euphony.tumbleweed.spawning.SpawnDirector;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -57,7 +56,7 @@ public class TumbleweedEntity extends Entity {
     private int age;
     public int fadeProgress;
     public int prevFadeProgress;
-    public boolean persistent;
+    private boolean persistent;
     private double windMod;
     private int lifetime;
     private float angularX;
@@ -78,7 +77,7 @@ public class TumbleweedEntity extends Entity {
         super(type, level);
         this.blocksBuilding = true;
         refreshDimensions();
-        setId(getId());
+        applyVariationForId(getId());
 
         if (this.level().isClientSide) {
             initClient();
@@ -164,6 +163,10 @@ public class TumbleweedEntity extends Entity {
     @Override
     public void setId(int id) {
         super.setId(id);
+        applyVariationForId(id);
+    }
+
+    private void applyVariationForId(int id) {
         TumbleweedPhysics.EntityVariation variation = TumbleweedPhysics.variationForId(id);
         this.windMod = variation.windMod();
         this.lifetime = variation.lifetime();
@@ -292,7 +295,7 @@ public class TumbleweedEntity extends Entity {
         if (!shouldPersist()
                 && tickCount > 0
                 && level() instanceof ServerLevel serverLevel
-                && SpawnDirector.isNonEntityProcessing(serverLevel, blockPosition())) {
+                && !serverLevel.isPositionEntityTicking(blockPosition())) {
             despawnCounter++;
         } else {
             despawnCounter = 0;

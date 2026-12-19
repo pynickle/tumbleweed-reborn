@@ -1,7 +1,6 @@
 package com.euphony.tumbleweed.neoforge;
 
 import com.euphony.tumbleweed.Tumbleweed;
-import com.euphony.tumbleweed.client.TumbleweedClientHandlers;
 import com.euphony.tumbleweed.entity.TumbleweedEntity;
 import com.euphony.tumbleweed.network.AnchorPayload;
 import com.euphony.tumbleweed.spawning.SpawnDirector;
@@ -17,6 +16,9 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.Objects;
+import java.util.function.Consumer;
+
 @Mod(Tumbleweed.MOD_ID)
 public final class TumbleweedNeoForge {
     private static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
@@ -28,6 +30,8 @@ public final class TumbleweedNeoForge {
                     () -> Tumbleweed.createEntityTypeBuilder().build(Tumbleweed.ENTITY_ID.toString())
             );
 
+    private static volatile Consumer<AnchorPayload> anchorClientHandler = payload -> {};
+
     public TumbleweedNeoForge(IEventBus modEventBus) {
         Tumbleweed.init();
         Tumbleweed.setEntityType(TUMBLEWEED);
@@ -37,12 +41,16 @@ public final class TumbleweedNeoForge {
         NeoForge.EVENT_BUS.addListener(this::onLevelTickPost);
     }
 
+    public static void setAnchorClientHandler(Consumer<AnchorPayload> handler) {
+        anchorClientHandler = Objects.requireNonNull(handler, "anchorClientHandler");
+    }
+
     private void registerPayloads(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToClient(
                 AnchorPayload.TYPE,
                 AnchorPayload.STREAM_CODEC,
-                (payload, context) -> context.enqueueWork(() -> TumbleweedClientHandlers.handleAnchorSync(payload))
+                (payload, context) -> context.enqueueWork(() -> anchorClientHandler.accept(payload))
         );
     }
 

@@ -4,7 +4,7 @@ public final class SpawnRules {
     public static final int TRY_SPAWN_TICKS = 10 * 20;
     public static final int SPAWN_TICK_OFFSET = 7;
     public static final int CHUNK_SCAN_RADIUS = 8;
-    public static final int MOB_COUNT_DIV = 17 * 17;
+    public static final int CHUNK_AREA_DIVISOR = 17 * 17;
     public static final int SEARCH_RADIUS = 2;
     public static final int SPAWN_ATTEMPTS = 10;
     public static final double PLAYER_EXCLUSION_RADIUS = 32.0;
@@ -18,7 +18,7 @@ public final class SpawnRules {
         if (maxPerPlayer <= 0 || eligibleChunkCount <= 0) {
             return 0;
         }
-        return (int) Math.ceil(maxPerPlayer * eligibleChunkCount / (double) MOB_COUNT_DIV);
+        return (int) Math.ceil(maxPerPlayer * eligibleChunkCount / (double) CHUNK_AREA_DIVISOR);
     }
 
     public static boolean isBorderChunkOffset(int dx, int dz) {

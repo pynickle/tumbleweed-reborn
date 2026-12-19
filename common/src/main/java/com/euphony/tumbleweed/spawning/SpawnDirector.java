@@ -72,7 +72,7 @@ public final class SpawnDirector {
                         continue;
                     }
 
-                    if (isNonEntityProcessing(level, chunkPos.getWorldPosition())) {
+                    if (!level.isPositionEntityTicking(chunkPos.getWorldPosition())) {
                         continue;
                     }
 
@@ -128,7 +128,7 @@ public final class SpawnDirector {
                 int z = spawnerPos.getZ() + level.random.nextInt(5) - level.random.nextInt(5);
                 BlockPos candidatePos = new BlockPos(x, y, z);
 
-                if (isNonEntityProcessing(level, candidatePos)) {
+                if (!level.isPositionEntityTicking(candidatePos)) {
                     continue;
                 }
 
@@ -182,9 +182,5 @@ public final class SpawnDirector {
             }
         }
         return null;
-    }
-
-    public static boolean isNonEntityProcessing(ServerLevel level, BlockPos pos) {
-        return !level.isPositionEntityTicking(pos);
     }
 }
