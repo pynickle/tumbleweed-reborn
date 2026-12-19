@@ -9,7 +9,7 @@ Tumbleweed Reborn maintains one dedicated Git branch per supported Minecraft ver
 | 1 | `1.21.1` | `mc-1.21.1` | `1.x.x` | 21 | `8.14.8` | `dev.architectury.loom` `1.13-SNAPSHOT` | `com.gradleup.shadow` `9.2.2` |
 | 2 | `26.1.2` | `mc-26.1.2` | `2.x.x` | 25 | `9.9.3` | `dev.architectury.loom-no-remap` `1.17-SNAPSHOT` | `com.gradleup.shadow` `9.6.1` |
 | 3 | `26.2` | `mc-26.2` | `3.x.x` | 25 | `9.9.3` | `dev.architectury.loom-no-remap` `1.17-SNAPSHOT` | `com.gradleup.shadow` `9.6.1` |
-| 4 | `26.4` | `master` | `4.x.x` | 25 | `9.9.3` | `dev.architectury.loom-no-remap` `1.17-SNAPSHOT` | `com.gradleup.shadow` `9.6.1` |
+| 4 | `26.4.1` | `master` | `4.x.x` | 25 | `9.9.3` | `dev.architectury.loom-no-remap` `1.17-SNAPSHOT` | `com.gradleup.shadow` `9.6.1` |
 
 ### Cutting a New Major Version Line
 
@@ -30,7 +30,7 @@ Tumbleweed Reborn maintains one dedicated Git branch per supported Minecraft ver
 | `1.21.1` | `0.20.1` | `0.116.19+1.21.1` | `21.1.268` |
 | `26.1.2` | `0.20.1` | `0.155.5+26.1.2` | `26.1.2.130` |
 | `26.2` | `0.20.1` | `0.161.2+26.2` | `26.2.0.95` |
-| `26.4` | `0.20.1` | `0.169.4+26.4` | `26.4.0.34-beta` |
+| `26.4.1` | `0.20.1` | `0.170.0+26.4.1` | `26.4.1.3-beta` |
 
 ## Vanilla API Deltas (`1.21.1` -> `26.1.2` -> `26.2` -> `26.4`)
 

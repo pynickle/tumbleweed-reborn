@@ -36,7 +36,7 @@ Adds wind-blown tumbleweeds that roll across deserts and badlands, drop random l
 | `mc-1.21.1` | `1.21.1` | `1.x.x` | Fabric, NeoForge | Java 21 |
 | `mc-26.1.2` | `26.1`–`26.1.2` | `2.x.x` | Fabric, NeoForge | Java 25 |
 | `mc-26.2` | `26.2` | `3.x.x` | Fabric, NeoForge | Java 25 |
-| `master` | `26.4` | `4.x.x` | Fabric, NeoForge | Java 25 |
+| `master` | `26.4`–`26.4.1` | `4.x.x` | Fabric, NeoForge | Java 25 |
 
 ## Building
 

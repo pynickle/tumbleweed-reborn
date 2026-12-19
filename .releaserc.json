@@ -55,9 +55,9 @@
     [
       "semantic-release-minecraft",
       {
-        "game_versions": ["26.4"],
+        "game_versions": ["26.4", "26.4.1"],
         "mod_loaders": "${ loader }",
-        "display_name": "[${ name } 26.4] ${ nextRelease.version }",
+        "display_name": "[${ name } 26.4.1] ${ nextRelease.version }",
         "glob": "${ loader }/build/libs/tumbleweed_reborn-${ nextRelease.version }.jar",
         "strategies": [
           {
