@@ -73,4 +73,5 @@ Tumbleweed Reborn maintains one dedicated Git branch per supported Minecraft ver
 - `PoseStack.mulPose(Quaternionf)` removed -> use `poseStack.rotate(Quaternionfc)` and `poseStack.rotateDegrees(Axis, float)`.
 - `SoundType` and `SoundEvents.GRASS_STEP` replaced by `BlockSoundSet` / `BlockSoundCollection` -> use `SoundEvents.GRASS.breakSound()` and `SoundEvents.GRASS.stepSound()`.
 - Entity renderers moved to `BuiltInClientRegistries.ENTITY_RENDERER` / `ClientRegistries.ENTITY_RENDERER` -> register via `Registry.register(...)` on Fabric and `DependentDeferredRegister.createEntityRenderers(...)` on NeoForge (`EntityRenderersEvent.RegisterRenderers` removed).
+- Loot table JSON schema: `TagEntry` changed `name` to `items` (requiring leading `#` for tags); `LootPoolEntryContainer` replaced `conditions` array with singular `condition`; `LootItemCondition` discriminator changed from `condition` to `type`.
 - `Entity.hurtMarked` renamed to `Entity.syncVelocity`.

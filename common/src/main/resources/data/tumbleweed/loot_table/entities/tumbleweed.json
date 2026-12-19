@@ -5,41 +5,39 @@
       "entries": [
         {
           "type": "minecraft:tag",
-          "name": "tumbleweed:drop_common",
+          "items": "#tumbleweed:drop_common",
           "expand": true,
           "weight": 17
         },
         {
           "type": "minecraft:tag",
-          "name": "tumbleweed:drop_uncommon",
+          "items": "#tumbleweed:drop_uncommon",
           "expand": true,
           "weight": 7
         },
         {
           "type": "minecraft:tag",
-          "name": "tumbleweed:drop_rare",
+          "items": "#tumbleweed:drop_rare",
           "expand": true,
           "weight": 4
         },
         {
           "type": "minecraft:tag",
-          "name": "tumbleweed:drop_epic",
+          "items": "#tumbleweed:drop_epic",
           "expand": true,
           "weight": 1
         },
         {
-          "conditions": [
-            {
-              "condition": "minecraft:entity_properties",
-              "entity": "attacker",
-              "predicate": {
-                "entity_type": "#minecraft:skeletons"
-              }
+          "condition": {
+            "type": "minecraft:entity_properties",
+            "entity": "attacker",
+            "predicate": {
+              "entity_type": "#minecraft:skeletons"
             }
-          ],
+          },
           "type": "minecraft:tag",
           "expand": true,
-          "name": "minecraft:creeper_drop_music_discs",
+          "items": "#minecraft:creeper_drop_music_discs",
           "weight": 1
         }
       ],
